@@ -64,9 +64,10 @@
          * @return integer result of the comparison
          */
         protected function sortPie($v1, $v2) {
+            // Parentheses required since PHP 7.0: unparenthesized nested
+            // ternaries are a parse error; they used to be right-associative.
             return $v1[0] == $v2[0] ? 0 :
-                $v1[0] > $v2[0] ? -1 :
-                1;
+                ($v1[0] > $v2[0] ? -1 : 1);
         }
         
         /**
@@ -89,7 +90,7 @@
 
             // Sort data points
             if ($this->config->getSortDataPoint()) {
-                usort($this->percent, array("PieChart", "sortPie"));
+                usort($this->percent, array($this, "sortPie"));
             }
         }
 
