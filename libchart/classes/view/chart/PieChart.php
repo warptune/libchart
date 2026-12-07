@@ -183,7 +183,7 @@
 
                 // imagefilledarc doesn't like null values (#1)
                 if ($newAngle - $oldAngle >= 1) {
-                    imagefilledarc($img, $this->pieCenterX, $cy, $this->pieWidth, $this->pieHeight, $oldAngle, $newAngle, $color->getColor($img), $mode);
+                    imagefilledarc($img, (int)$this->pieCenterX, (int)$cy, (int)$this->pieWidth, (int)$this->pieHeight, (int)$oldAngle, (int)$newAngle, $color->getColor($img), $mode);
                 }
 
                 $oldAngle = $newAngle;

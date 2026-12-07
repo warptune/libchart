@@ -91,6 +91,11 @@
                     $pointCount = count($pointList);
                     return $pointCount < $minNumberOfPoint;
                 }
+                // A series list with no series at all must count as empty:
+                // previously this fell through returning null, letting the
+                // bar charts divide by a point count of zero (fatal
+                // DivisionByZeroError since PHP 8.0).
+                return true;
             } else {
                 die("Error: unknown dataset type");
             }

@@ -92,7 +92,9 @@
                 $py += $textHeight;
             }
 
-            imagettftext($img, $fontSize, $angle, $px, $py, $color->getColor($img), $fontFileName, $text);
+            // (int) truncation mirrors PHP 5's implicit conversion of float
+            // coordinates, which is a deprecation since PHP 8.1.
+            imagettftext($img, $fontSize, $angle, (int)$px, (int)$py, $color->getColor($img), $fontFileName, $text);
         }
         
         /**
@@ -128,7 +130,9 @@
 
             $angle = -45;
 
-            imagettftext($img, $fontSize, $angle, $px, $py, $color->getColor($img), $fontFileName, $text);
+            // (int) truncation mirrors PHP 5's implicit conversion of float
+            // coordinates, which is a deprecation since PHP 8.1.
+            imagettftext($img, $fontSize, $angle, (int)$px, (int)$py, $color->getColor($img), $fontFileName, $text);
         }
     }
 ?>

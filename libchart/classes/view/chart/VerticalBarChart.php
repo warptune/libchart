@@ -75,8 +75,8 @@
             for ($value = $minValue; $value <= $maxValue; $value += $stepValue) {
                 $y = $graphArea->y2 - ($value - $minValue) * ($graphArea->y2 - $graphArea->y1) / ($this->axis->displayDelta);
 
-                imagerectangle($img, $graphArea->x1 - 3, $y, $graphArea->x1 - 2, $y + 1, $palette->axisColor[0]->getColor($img));
-                imagerectangle($img, $graphArea->x1 - 1, $y, $graphArea->x1, $y + 1, $palette->axisColor[1]->getColor($img));
+                imagerectangle($img, (int)($graphArea->x1 - 3), (int)$y, (int)($graphArea->x1 - 2), (int)($y + 1), $palette->axisColor[0]->getColor($img));
+                imagerectangle($img, (int)($graphArea->x1 - 1), (int)$y, (int)$graphArea->x1, (int)($y + 1), $palette->axisColor[1]->getColor($img));
 
                 $label = $labelGenerator->generateLabel($value);
                 $text->printText($img, $graphArea->x1 - 5, $y, $this->plot->getTextColor(), $label, $text->fontCondensed, $text->HORIZONTAL_RIGHT_ALIGN | $text->VERTICAL_CENTER_ALIGN);
@@ -96,8 +96,8 @@
             for ($i = 0; $i <= $pointCount; $i++) {
                 $x = $graphArea->x1 + $i * $columnWidth;
 
-                imagerectangle($img, $x - 1, $horizOriginY + 2, $x, $horizOriginY + 3, $palette->axisColor[0]->getColor($img));
-                imagerectangle($img, $x - 1, $horizOriginY, $x, $horizOriginY + 1, $palette->axisColor[1]->getColor($img));
+                imagerectangle($img, (int)($x - 1), (int)($horizOriginY + 2), (int)$x, (int)($horizOriginY + 3), $palette->axisColor[0]->getColor($img));
+                imagerectangle($img, (int)($x - 1), (int)$horizOriginY, (int)$x, (int)($horizOriginY + 1), $palette->axisColor[1]->getColor($img));
 
                 if ($i < $pointCount) {
                     $point = current($pointList);
@@ -178,11 +178,11 @@
                     }
                         
                     // Draw the vertical bar
-                    imagefilledrectangle($img, $x1, $ymin, $x2, $horizOriginY + ($value >= 0 ? - 1 : 2), $shadowColor->getColor($img));
+                    imagefilledrectangle($img, (int)$x1, (int)$ymin, (int)$x2, (int)($horizOriginY + ($value >= 0 ? - 1 : 2)), $shadowColor->getColor($img));
 
                     // Prevents drawing a small box when y = 0
                     if ($value != 0) {
-                        imagefilledrectangle($img, $x1 + 1, $ymin + ($value > 0 ? 1 : 0), $x2 - 4, $horizOriginY + ($value >= 0 ? - 1 : 2), $color->getColor($img));
+                        imagefilledrectangle($img, (int)($x1 + 1), (int)($ymin + ($value > 0 ? 1 : 0)), (int)($x2 - 4), (int)($horizOriginY + ($value >= 0 ? - 1 : 2)), $color->getColor($img));
                     }
 
                     // Draw caption text on bar

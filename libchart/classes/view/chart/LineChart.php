@@ -70,8 +70,8 @@
             for ($value = $minValue; $value <= $maxValue; $value += $stepValue) {
                 $y = $graphArea->y2 - ($value - $minValue) * ($graphArea->y2 - $graphArea->y1) / ($this->axis->displayDelta);
 
-                imagerectangle($img, $graphArea->x1 - 3, $y, $graphArea->x1 - 2, $y + 1, $palette->axisColor[0]->getColor($img));
-                imagerectangle($img, $graphArea->x1 - 1, $y, $graphArea->x1, $y + 1, $palette->axisColor[1]->getColor($img));
+                imagerectangle($img, (int)($graphArea->x1 - 3), (int)$y, (int)($graphArea->x1 - 2), (int)($y + 1), $palette->axisColor[0]->getColor($img));
+                imagerectangle($img, (int)($graphArea->x1 - 1), (int)$y, (int)$graphArea->x1, (int)($y + 1), $palette->axisColor[1]->getColor($img));
 
                 $label = $labelGenerator->generateLabel($value);
                 $text->printText($img, $graphArea->x1 - 5, $y, $this->plot->getTextColor(), $label, $text->fontCondensed, $text->HORIZONTAL_RIGHT_ALIGN | $text->VERTICAL_CENTER_ALIGN);
@@ -86,13 +86,13 @@
             $columnWidth = ($graphArea->x2 - $graphArea->x1) / ($pointCount - 1);
             $horizOriginY = $graphArea->y2 + $minValue * ($graphArea->y2 - $graphArea->y1) / ($this->axis->displayDelta);
             
-            imagerectangle($img, $graphArea->x1 - 1, $horizOriginY, $graphArea->x2, $horizOriginY + 1, $palette->axisColor[0]->getColor($img));
+            imagerectangle($img, (int)($graphArea->x1 - 1), (int)$horizOriginY, (int)$graphArea->x2, (int)($horizOriginY + 1), $palette->axisColor[0]->getColor($img));
             
             for ($i = 0; $i < $pointCount; $i++) {
                 $x = $graphArea->x1 + $i * $columnWidth;
 
-                imagerectangle($img, $x - 1, $graphArea->y2 + 2, $x, $graphArea->y2 + 3, $palette->axisColor[0]->getColor($img));
-                imagerectangle($img, $x - 1, $graphArea->y2, $x, $graphArea->y2 + 1, $palette->axisColor[1]->getColor($img));
+                imagerectangle($img, (int)($x - 1), (int)($graphArea->y2 + 2), (int)$x, (int)($graphArea->y2 + 3), $palette->axisColor[0]->getColor($img));
+                imagerectangle($img, (int)($x - 1), (int)$graphArea->y2, (int)$x, (int)($graphArea->y2 + 1), $palette->axisColor[1]->getColor($img));
 
                 $point = current($pointList);
                 next($pointList);
