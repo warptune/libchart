@@ -1,0 +1,35 @@
+name: smoke
+
+# Renders every regression case under test/smoke.php with
+# error_reporting(E_ALL); any warning or deprecation fails the build.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Add more versions here (e.g. '8.5', '8.4') if you want a wider
+        # compatibility gate later; the fixes are not 8.6-specific.
+        php-version: ['8.6']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: gd
+          coverage: none
+
+      - name: Lint
+        run: |
+          find libchart demo test -name '*.php' | while read -r f; do
+            php -l "$f" > /dev/null || { echo "LINT FAILED: $f"; exit 1; }
+          done
+
+      - name: Smoke test (all regression cases, strict)
+        run: php test/smoke.php
