@@ -25,6 +25,14 @@
     class PieChart extends Chart {
         protected $pieCenterX;
         protected $pieCenterY;
+
+        // Assigned at runtime (computeLayout/computePercent); declared for
+        // PHP 8.2, which deprecates dynamic properties.
+        protected $pieWidth;
+        protected $pieHeight;
+        protected $pieDepth;
+        protected $total;
+        protected $percent;
     
         /**
          * Constructor of a pie chart.

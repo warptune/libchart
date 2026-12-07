@@ -144,6 +144,11 @@
         protected $backGroundColor;
         protected $textColor;
 
+        // Image dimensions (assigned in the constructor; declared for PHP 8.2,
+        // which deprecates dynamic properties).
+        protected $width;
+        protected $height;
+
         /**
          * Constructor of Plot.
          *

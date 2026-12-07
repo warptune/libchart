@@ -30,6 +30,11 @@
         public $VERTICAL_CENTER_ALIGN = 16;
         public $VERTICAL_BOTTOM_ALIGN = 32;
 
+        // Font file paths (assigned in the constructor; declared for PHP 8.2,
+        // which deprecates dynamic properties).
+        public $fontCondensed;
+        public $fontCondensedBold;
+
         /**
          * Creates a new text drawing helper.
          */
