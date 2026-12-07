@@ -68,7 +68,10 @@
                 $serieList = $dataSet->getSerieList();
                 if (count($serieList) > 0) {
                     $serie = current($serieList);
-                    $dataSetEmpty = count($serie) == 0;
+                    // $serie is an XYDataSet object: count() on it warned (and
+                    // returned 1) on PHP 5, but is a TypeError since PHP 7.
+                    // The intent was always to count the points in the serie.
+                    $dataSetEmpty = count($serie->getPointList()) == 0;
                 }
             } else {
                 die("Error: unknown dataset type");

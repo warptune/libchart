@@ -273,7 +273,14 @@
          * Print the logo image to the image.
          */
         public function printLogo() {
-            @$logoImage = imageCreateFromPNG($this->logoFileName);
+            // Passing null to disable the logo was a suppressed warning on
+            // PHP 5; since PHP 8.1 it deprecates and since PHP 8.0 the
+            // resulting empty path throws a ValueError that @ cannot catch.
+            if (!isset($this->logoFileName) || $this->logoFileName === '') {
+                return;
+            }
+
+            $logoImage = @imageCreateFromPNG($this->logoFileName);
 
             if ($logoImage) {
                 imagecopymerge($this->img, $logoImage, 2 * $this->outerPadding->left, $this->outerPadding->top, 0, 0, imagesx($logoImage), imagesy($logoImage), 100);
