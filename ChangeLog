@@ -3,6 +3,31 @@ Libchart ChangeLog
 (C) 2005-2011 Jean-Marc Tremeaux
 
 
+VERSION 1.3-php8 (2026-12-07, fork)
+==========
+  BUGFIXES:
+    * PieChart: parse error since PHP 7 (unparenthesized nested ternary in
+      sortPie); fatal static-method usort() callback.
+    * Bound: count() on the dataset object instead of its point list, fatal
+      TypeError since PHP 7 on every XYSeriesDataSet chart.
+    * printLogo: imageCreateFromPNG(null) raises an uncatchable ValueError
+      since PHP 8.0 when no logo is configured; skip drawing instead.
+    * BarChart: empty series list fell through isEmptyDataSet(), allowing a
+      division by zero (fatal since PHP 8.0).
+    * Explicit (int) casts for computed coordinates at all GD calls:
+      implicit float-to-int is deprecated since PHP 8.1 and the deprecation
+      notices corrupt direct-to-browser PNG output. Pixels unchanged (truncation
+      mirrors PHP 5).
+  CHANGES:
+    * PHP 4 style constructors replaced with __construct() in all classes
+      (deprecated since PHP 7.0, removal planned for PHP 9.0).
+    * Dynamic properties declared (PHP 8.2 deprecation): Text, Plot, PieChart,
+      Axis.
+    * imagefilledpolygon(): deprecated point-count argument removed (PHP 8.5).
+    * test/smoke.php: strict smoke test (all regression cases, E_ALL,
+      warnings/deprecations are failures).
+
+
 VERSION 1.3: (2011-07-27)
 ==========
   FEATURES:

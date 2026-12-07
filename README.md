@@ -1,3 +1,34 @@
+PHP 8.6-compatible fork
+=======================
+
+This is a fork of the discontinued [naku/libchart](https://github.com/naku/libchart)
+library, brought up to date so it runs cleanly on modern PHP (tested on 8.5/8.6,
+strictly: zero warnings/deprecations). The public API is unchanged: it stays a
+drop-in replacement (same classes, same `require`-by-path usage) for projects
+still drawing their charts with libchart.
+
+Summary of changes on this fork:
+
+* PHP 7: fixed the parse error in `PieChart::sortPie()` (unparenthesized nested
+  ternary) and its fatal static-method `usort()` callback.
+* PHP 7: `Bound::computeBound()` counted the dataset object instead of its
+  point list (`count()` on objects became fatal).
+* PHP 7: all PHP 4 style constructors replaced with `__construct()`.
+* PHP 8.0: `printLogo()` no longer calls `imageCreateFromPNG(null)` (the
+  resulting `ValueError` is not suppressible with `@`); an empty dataset list
+  no longer divides by zero.
+* PHP 8.1: computed float coordinates are explicitly `(int)`-cast at every GD
+  call (reproducing PHP 5's implicit truncation, so pixels are unchanged).
+* PHP 8.2: dynamic properties declared explicitly (`Text`, `Plot`, `PieChart`,
+  `Axis`).
+* PHP 8.5: `imagefilledpolygon()`'s deprecated point-count argument removed.
+
+Run the regression suite: `php test/smoke.php` (requires `php-cli` + the GD
+extension; `test/index.html` shows rendered output next to the 2011 baselines,
+which differ only in font rasterization and logo alpha blending).
+
+Below is the original upstream README.
+
 Project discontinued
 ====================
 

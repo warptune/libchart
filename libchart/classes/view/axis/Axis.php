@@ -31,6 +31,11 @@
         private $displayMin;
         private $displayMax;
         private $tics;
+
+        // Read directly by the chart classes ($this->axis->displayDelta), so
+        // it stays public; declared for PHP 8.2, which deprecates dynamic
+        // properties.
+        public $displayDelta;
     
         /**
          * Creates a new axis formatter.
@@ -38,7 +43,7 @@
          * @param integer minimum value on the axis
          * @param integer maximum value on the axis
          */
-        public function Axis($min, $max) {
+        public function __construct($min, $max) {
             $this->min = $min;
             $this->max = $max;
 

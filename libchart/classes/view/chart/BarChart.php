@@ -33,8 +33,8 @@
          * @param integer width of the image
          * @param integer height of the image
          */
-        protected function BarChart($width, $height) {
-            parent::Chart($width, $height);
+        protected function __construct($width, $height) {
+            parent::__construct($width, $height);
 
             // Initialize the bounds
             $this->bound = new Bound();
@@ -91,6 +91,11 @@
                     $pointCount = count($pointList);
                     return $pointCount < $minNumberOfPoint;
                 }
+                // A series list with no series at all must count as empty:
+                // previously this fell through returning null, letting the
+                // bar charts divide by a point count of zero (fatal
+                // DivisionByZeroError since PHP 8.0).
+                return true;
             } else {
                 die("Error: unknown dataset type");
             }

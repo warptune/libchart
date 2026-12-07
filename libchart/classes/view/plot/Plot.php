@@ -144,13 +144,18 @@
         protected $backGroundColor;
         protected $textColor;
 
+        // Image dimensions (assigned in the constructor; declared for PHP 8.2,
+        // which deprecates dynamic properties).
+        protected $width;
+        protected $height;
+
         /**
          * Constructor of Plot.
          *
          * @param integer width of the image
          * @param integer height of the image
          */
-        public function Plot($width, $height) {
+        public function __construct($width, $height) {
             $this->width = $width;
             $this->height = $height;
 
@@ -273,7 +278,14 @@
          * Print the logo image to the image.
          */
         public function printLogo() {
-            @$logoImage = imageCreateFromPNG($this->logoFileName);
+            // Passing null to disable the logo was a suppressed warning on
+            // PHP 5; since PHP 8.1 it deprecates and since PHP 8.0 the
+            // resulting empty path throws a ValueError that @ cannot catch.
+            if (!isset($this->logoFileName) || $this->logoFileName === '') {
+                return;
+            }
+
+            $logoImage = @imageCreateFromPNG($this->logoFileName);
 
             if ($logoImage) {
                 imagecopymerge($this->img, $logoImage, 2 * $this->outerPadding->left, $this->outerPadding->top, 0, 0, imagesx($logoImage), imagesy($logoImage), 100);

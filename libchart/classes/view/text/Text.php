@@ -30,10 +30,15 @@
         public $VERTICAL_CENTER_ALIGN = 16;
         public $VERTICAL_BOTTOM_ALIGN = 32;
 
+        // Font file paths (assigned in the constructor; declared for PHP 8.2,
+        // which deprecates dynamic properties).
+        public $fontCondensed;
+        public $fontCondensedBold;
+
         /**
          * Creates a new text drawing helper.
          */
-        public function Text() {
+        public function __construct() {
             $baseDir = dirname(__FILE__) . "/../../../";
         
             // Free low-res fonts based on Bitstream Vera <http://dejavu.sourceforge.net/wiki/>
@@ -87,7 +92,9 @@
                 $py += $textHeight;
             }
 
-            imagettftext($img, $fontSize, $angle, $px, $py, $color->getColor($img), $fontFileName, $text);
+            // (int) truncation mirrors PHP 5's implicit conversion of float
+            // coordinates, which is a deprecation since PHP 8.1.
+            imagettftext($img, $fontSize, $angle, (int)$px, (int)$py, $color->getColor($img), $fontFileName, $text);
         }
         
         /**
@@ -123,7 +130,9 @@
 
             $angle = -45;
 
-            imagettftext($img, $fontSize, $angle, $px, $py, $color->getColor($img), $fontFileName, $text);
+            // (int) truncation mirrors PHP 5's implicit conversion of float
+            // coordinates, which is a deprecation since PHP 8.1.
+            imagettftext($img, $fontSize, $angle, (int)$px, (int)$py, $color->getColor($img), $fontFileName, $text);
         }
     }
 ?>

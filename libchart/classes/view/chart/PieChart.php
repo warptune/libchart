@@ -25,6 +25,14 @@
     class PieChart extends Chart {
         protected $pieCenterX;
         protected $pieCenterY;
+
+        // Assigned at runtime (computeLayout/computePercent); declared for
+        // PHP 8.2, which deprecates dynamic properties.
+        protected $pieWidth;
+        protected $pieHeight;
+        protected $pieDepth;
+        protected $total;
+        protected $percent;
     
         /**
          * Constructor of a pie chart.
@@ -32,8 +40,8 @@
          * @param integer width of the image
          * @param integer height of the image
          */
-        public function PieChart($width = 600, $height = 250) {
-            parent::Chart($width, $height);
+        public function __construct($width = 600, $height = 250) {
+            parent::__construct($width, $height);
             $this->plot->setGraphPadding(new Padding(15, 10, 30, 30));
         }
 
@@ -64,9 +72,10 @@
          * @return integer result of the comparison
          */
         protected function sortPie($v1, $v2) {
+            // Parentheses required since PHP 7.0: unparenthesized nested
+            // ternaries are a parse error; they used to be right-associative.
             return $v1[0] == $v2[0] ? 0 :
-                $v1[0] > $v2[0] ? -1 :
-                1;
+                ($v1[0] > $v2[0] ? -1 : 1);
         }
         
         /**
@@ -89,7 +98,7 @@
 
             // Sort data points
             if ($this->config->getSortDataPoint()) {
-                usort($this->percent, array("PieChart", "sortPie"));
+                usort($this->percent, array($this, "sortPie"));
             }
         }
 
@@ -174,7 +183,7 @@
 
                 // imagefilledarc doesn't like null values (#1)
                 if ($newAngle - $oldAngle >= 1) {
-                    imagefilledarc($img, $this->pieCenterX, $cy, $this->pieWidth, $this->pieHeight, $oldAngle, $newAngle, $color->getColor($img), $mode);
+                    imagefilledarc($img, (int)$this->pieCenterX, (int)$cy, (int)$this->pieWidth, (int)$this->pieHeight, (int)$oldAngle, (int)$newAngle, $color->getColor($img), $mode);
                 }
 
                 $oldAngle = $newAngle;

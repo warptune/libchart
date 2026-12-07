@@ -30,7 +30,7 @@
          *
          * @param    resource    GD image resource
          */
-        public function Primitive($img) {
+        public function __construct($img) {
             $this->img = $img;
         }
         
@@ -44,7 +44,11 @@
          * @param Color line color
          */
         public function line($x1, $y1, $x2, $y2, $color, $width = 1) {
-            imagefilledpolygon($this->img, array($x1, $y1 - $width / 2, $x1, $y1 + $width / 2, $x2, $y2 + $width / 2, $x2, $y2 - $width / 2), 4, $color->getColor($this->img));
+            // (int) truncation mirrors PHP 5's implicit conversion (deprecation
+            // since PHP 8.1). The 4-point count argument is optional since
+            // PHP 8.0 and deprecated since PHP 8.5; the point count is now
+            // inferred from the array.
+            imagefilledpolygon($this->img, array((int)$x1, (int)($y1 - $width / 2), (int)$x1, (int)($y1 + $width / 2), (int)$x2, (int)($y2 + $width / 2), (int)$x2, (int)($y2 - $width / 2)), $color->getColor($this->img));
             // imageline($this->img, $x1, $y1, $x2, $y2, $color->getColor($this->img));
         }
 
@@ -59,11 +63,13 @@
          * @param Color corner color
          */
         public function outlinedBox($x1, $y1, $x2, $y2, $color0, $color1) {
-            imagefilledrectangle($this->img, $x1, $y1, $x2, $y2, $color0->getColor($this->img));
-            imagerectangle($this->img, $x1, $y1, $x1 + 1, $y1 + 1, $color1->getColor($this->img));
-            imagerectangle($this->img, $x2 - 1, $y1, $x2, $y1 + 1, $color1->getColor($this->img));
-            imagerectangle($this->img, $x1, $y2 - 1, $x1 + 1, $y2, $color1->getColor($this->img));
-            imagerectangle($this->img, $x2 - 1, $y2 - 1, $x2, $y2, $color1->getColor($this->img));
+            // (int) truncation mirrors PHP 5's implicit conversion (deprecation
+            // since PHP 8.1).
+            imagefilledrectangle($this->img, (int)$x1, (int)$y1, (int)$x2, (int)$y2, $color0->getColor($this->img));
+            imagerectangle($this->img, (int)$x1, (int)$y1, (int)($x1 + 1), (int)($y1 + 1), $color1->getColor($this->img));
+            imagerectangle($this->img, (int)($x2 - 1), (int)$y1, (int)$x2, (int)($y1 + 1), $color1->getColor($this->img));
+            imagerectangle($this->img, (int)$x1, (int)($y2 - 1), (int)($x1 + 1), (int)$y2, $color1->getColor($this->img));
+            imagerectangle($this->img, (int)($x2 - 1), (int)($y2 - 1), (int)$x2, (int)$y2, $color1->getColor($this->img));
         }
 
     }
