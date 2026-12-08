@@ -29,12 +29,6 @@ which differ only in font rasterization and logo alpha blending).
 
 Below is the original upstream README.
 
-Project discontinued
-====================
-
-I'm sorry to say that I don't have sufficient interest in continuing to develop Libchart, and I'm no longer supporting it. 
-
-
 Libchart - Simple PHP chart drawing library
 ===========================================
 
@@ -46,14 +40,13 @@ Features
     * Bar charts (horizontal or vertical).
     * Pie charts.
     * Line charts.
-    * Compatibility with PHP 5.
+    * Compatibility with PHP 8.0+ (developed and tested on PHP 8.5/8.6).
 
 Dependencies
 ============
 
-    * PHP 5, compiled with:
-    * GD 2+
-    * FreeType 2+
+    * PHP 8.0 or later
+    * The GD extension, built with FreeType 2+ support (required for TrueType text rendering)
 
 Installation
 ============
@@ -63,11 +56,4 @@ include libchart.php. Please have a look at the demo files for more information.
 
 You need to chmod 777 the "generated" directory in order to generate the demos.
 
-There is also a tutorial available at the project homepage.
-
-Contact info
-============
-
-WWW: http://naku.dohcrew.com/libchart/
-
-MAIL: jm.tremeaux at gmail dot com
+There is also a tutorial available at the original project homepage (historical; the site is no longer maintained).
